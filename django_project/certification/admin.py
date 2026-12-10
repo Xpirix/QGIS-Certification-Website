@@ -113,7 +113,7 @@ class CourseTypeAdmin(admin.ModelAdmin):
         return query_set
 
 
-class TrainingCenterAdmin(admin.GeoModelAdmin):
+class TrainingCenterAdmin(admin.GISModelAdmin):
     """Training center admin model."""
 
     def queryset(self, request):
