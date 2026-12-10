@@ -24,7 +24,9 @@ DATABASES["default"]["USER"] = os.environ.get("DB_USER") or getpass.getuser()
 
 # Where db-restore looks for latest.dmp. The Docker backups land in the same
 # folder. Point it at a copy of the live backups in settings_local.py.
-QGISCERTIFICATION_BACKUP_DIR = os.path.join(os.path.dirname(SITE_ROOT), "deployment", "backups")
+QGISCERTIFICATION_BACKUP_DIR = os.path.join(
+    os.path.dirname(SITE_ROOT), "deployment", "backups"
+)
 
 # Applied again so settings_local.py keeps the last word over the lines above.
 apply_local_settings_override(globals())
