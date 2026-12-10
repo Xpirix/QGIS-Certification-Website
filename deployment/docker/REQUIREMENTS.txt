@@ -37,8 +37,6 @@ Pillow~=10.3
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/pinax-notifications.git
 pinax-templates~=3.0
-# pypandoc is an interface for pandoc converter
-pypandoc~=1.13
 psycopg2-binary~=2.9
 raven~=6.10
 reportlab~=4.0
@@ -47,7 +45,6 @@ requests~=2.32
 Unidecode~=0.4
 WeasyPrint==62.1
 pydyf==0.11.0
-xhtml2pdf~=0.2
 sentry-sdk~=2.2
 setuptools~=75.1
 pyjwt[crypto]~=2.8

@@ -7,7 +7,7 @@ RUN  export DEBIAN_FRONTEND=noninteractive
 ENV  DEBIAN_FRONTEND noninteractive
 RUN  dpkg-divert --local --rename --add /sbin/initctl
 
-# Pandoc needed to generate rst dumps, uic compressor needed for django-pipeline
+# yui compressor needed for django-pipeline
 RUN apt-get update -y && \
     apt-get -y install python3-gdal python3-geoip sudo curl rpl wget && \
     apt-get -y --force-yes install yui-compressor gettext && \
@@ -18,8 +18,6 @@ RUN apt-get update -y && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /root/.npm /root/.cache && \
     rm -rf ~/.cache/pip
-RUN wget https://github.com/jgm/pandoc/releases/download/3.2/pandoc-3.2-1-amd64.deb
-RUN dpkg -i pandoc-3.2-1-amd64.deb && rm pandoc-3.2-1-amd64.deb
 
 # Added because of issue with building cryptography.io using pip
 # This flag disabled rust build, but only for this particular version
