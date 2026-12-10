@@ -20,6 +20,7 @@ private.py
 
 # project specifc
 django_project/core/settings/secret.py
+django_project/core/settings/settings_local.py
 xmlrunner
 
 # Byte-compiled / optimized / DLL files
