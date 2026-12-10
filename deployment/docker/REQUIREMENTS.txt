@@ -46,7 +46,9 @@ WeasyPrint~=67.0
 # WeasyPrint 67 shipped alongside pydyf 0.12.
 pydyf~=0.12.1
 sentry-sdk~=2.2
-setuptools~=75.1
+# The dj-stripe and pinax-notifications forks import pkg_resources,
+# which setuptools 82 removed.
+setuptools~=80.10
 
 # New dependencies
 # Webpack
