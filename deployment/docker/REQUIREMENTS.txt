@@ -41,8 +41,10 @@ reportlab~=4.0
 requests~=2.32
 # support special characters
 Unidecode~=0.4
-WeasyPrint==62.1
-pydyf==0.11.0
+# django-renderpdf 6.1 requires WeasyPrint below 68.
+WeasyPrint~=67.0
+# WeasyPrint 67 shipped alongside pydyf 0.12.
+pydyf~=0.12.1
 sentry-sdk~=2.2
 setuptools~=75.1
 
@@ -55,4 +57,4 @@ sorl-thumbnail~=12.11
 celery~=5.3
 
 # PDF rendering
-django-renderpdf~=5.0
+django-renderpdf~=6.1
