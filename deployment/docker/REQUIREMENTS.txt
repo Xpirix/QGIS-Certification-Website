@@ -22,7 +22,6 @@ django-embed-video~=1.4
 django-grappelli~=4.0
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/django-hashedfilenamestorage.git
-django-model-utils~=4.5
 django-pipeline~=3.1
 django-preferences~=1.0
 git+https://github.com/dimasciput/django-pure-pagination.git
@@ -41,7 +40,6 @@ pinax-templates~=3.0
 # pypandoc is an interface for pandoc converter
 pypandoc~=1.13
 psycopg2-binary~=2.9
-pytz~=2024.1
 raven~=6.10
 reportlab~=4.0
 requests~=2.32
