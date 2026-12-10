@@ -102,6 +102,28 @@ Open your browser and visit [http://localhost:62202](http://localhost:62202). Th
 
 ![-----------------------------------------------------](./img/green-gradient.png)
 
+### ⚙️ Where each setting comes from
+
+The production settings read these variables from the environment. If you leave them unset, the Docker stack works as it did before.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `DEBUG` | `False` | Accepts `true`, `1` or `yes` in any case. Keep it off on any public server. |
+| `DOMAIN_NAME` | unset | Public hostnames, comma separated. It fills `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, and `VALID_DOMAIN` when that list is empty. Unset, the site accepts any host and trusts `https://*.qgis.org`. |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | `qgis_certification`, `qgis_certification`, empty, `/var/run/postgresql`, `5432` | The database connection. The `DATABASE_*` names in `deployment/.env` still work. |
+| `MEDIA_ROOT` | `/home/web/media` | Where uploads are kept. |
+| `STATIC_ROOT` | `/home/web/static` | Where `collectstatic` writes. |
+| `GDAL_LIBRARY_PATH`, `GEOS_LIBRARY_PATH` | unset | Explicit library paths. Leave them unset unless Django cannot find the libraries. |
+| `DJANGO_LOCAL_SETTINGS` | `settings_local.py` | The local settings file. A bare name sits next to the settings modules, and an absolute path points anywhere else. |
+
+Every secret goes in `django_project/core/settings/settings_local.py`. The file is git-ignored, and its name must end in `.py`. We create it with a random `SECRET_KEY` the first time the site starts, so its folder must be writable. To set your own key, generate one with `openssl rand -base64 48`.
+
+`settings_local.py.templ` lists every setting the file can hold. Copy only the lines you fill in, because the settings apply the file last and it wins over the environment.
+
+We no longer read `secret.py`. If your server still has one, copy its `SECRET_KEY` into `settings_local.py` before you deploy. Otherwise everyone gets logged out.
+
+![-----------------------------------------------------](./img/green-gradient.png)
+
 ### More Information
 
 For detailed instructions, please refer to the [README-dev](./README-dev.md) and [README-docker](./README-docker.md) files. These documents provide comprehensive information about both development and production environments, similar to the original [Projecta](https://github.com/kartoza/projecta.git) application.
