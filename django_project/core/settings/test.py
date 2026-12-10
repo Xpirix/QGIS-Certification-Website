@@ -1,23 +1,7 @@
 
 from .project import *  # noqa
 
-# http://hustoknow.blogspot.com/2011/02/setting-up-django-nose-on-hudson.html
-# INSTALLED_APPS += [
-#     'django_nose',  # don't remove this comma
-# ]
-
 TEST_RUNNER = 'django.test.runner.DiscoverRunner'
-
-NOSE_ARGS = (
-    '--with-coverage',
-    '--cover-erase',
-    '--cover-html',
-    '--cover-html-dir=xmlrunner/html',
-    '--cover-inclusive',
-    # '--cover-package=django_app',
-    '--nocapture',
-    '--nologcapture'
-)
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
