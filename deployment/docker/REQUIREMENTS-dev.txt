@@ -1,9 +1,10 @@
-django-nose
 coverage
 pep8
 pylint
 flake8
 factory_boy
+# BeautifulSoup parser for the view tests
+html5lib~=1.1
 
 # documentation
 Sphinx
